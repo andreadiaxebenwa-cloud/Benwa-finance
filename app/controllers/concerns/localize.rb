@@ -5,8 +5,7 @@ module Localize
     around_action :switch_locale
     around_action :switch_timezone
     helper_method :locale_from_param
-    # The web saves a detected Accept-Language as the user's locale. MCP and
-    # API clients send theirs per request, so it applies to that response only.
+    # Browser language detection is optional. API and MCP headers remain per request.
     class_attribute :save_detected_locale, instance_writer: false, default: true
   end
 
@@ -46,6 +45,8 @@ module Localize
     end
 
     def locale_from_accept_language
+      return if save_detected_locale && ENV["DETECT_BROWSER_LOCALE"] != "true"
+
       locale = accept_language_top_locale
       return if locale.blank?
 

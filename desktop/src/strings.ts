@@ -1,19 +1,19 @@
 export const S = {
-  title: "Connect to your Sure server",
-  serverLabel: "Server address",
+  title: "Collegati al server di Benwa Finance",
+  serverLabel: "Indirizzo del server",
   urlPlaceholder: "https://sure.example.com",
-  connect: "Continue",
-  checking: "Checking server…",
-  unreachable: "Couldn't reach a Sure server at that address.",
-  invalidUrl: "That doesn't look like a valid address.",
-  remembered: "Remembered servers",
-  remove: "Remove",
+  connect: "Continua",
+  checking: "Verifica del server…",
+  unreachable: "Impossibile raggiungere il server all’indirizzo indicato.",
+  invalidUrl: "Inserisci un indirizzo valido.",
+  remembered: "Server salvati",
+  remove: "Rimuovi",
 } as const;
 
 export const P = {
-  title: "Preferences",
-  servers: "Servers",
-  add: "Add",
-  launchAtLogin: "Launch Sure at login",
-  switchTo: "Switch to",
+  title: "Preferenze",
+  servers: "Server",
+  add: "Aggiungi",
+  launchAtLogin: "Avvia Benwa Finance all’accesso",
+  switchTo: "Passa a",
 } as const;

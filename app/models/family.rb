@@ -1,4 +1,9 @@
 class Family < ApplicationRecord
+  attribute :currency, default: "EUR"
+  attribute :locale, default: "it"
+  attribute :country, default: "IT"
+  attribute :date_format, default: "%d/%m/%Y"
+
   has_many :financekit_items, dependent: :destroy
   has_many :financekit_account_lineages, dependent: :destroy
   has_many :financekit_conflicts, dependent: :destroy

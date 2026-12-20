@@ -49,7 +49,8 @@ module Sure
     end
 
     # TODO: This is here for incremental adoption of localization.  This can be removed when all translations are implemented.
-    config.i18n.fallbacks = true
+    config.i18n.default_locale = :it
+    config.i18n.fallbacks = [ :en ]
 
     # Exact opt-in: version metadata is authenticated by default.
     config.public_version_endpoint = ENV["PUBLIC_VERSION_ENDPOINT"] == "true"

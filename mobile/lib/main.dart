@@ -113,6 +113,7 @@ class SureApp extends StatelessWidget {
         builder: (context, themeProvider, _) => MaterialApp(
           onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
+          locale: const Locale(String.fromEnvironment('APP_LANGUAGE', defaultValue: 'it')),
           supportedLocales: AppLocalizations.supportedLocales,
           debugShowCheckedModeBanner: false,
           navigatorObservers: TelemetryService.instance.navigatorObservers,

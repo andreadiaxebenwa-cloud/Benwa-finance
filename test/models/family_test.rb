@@ -370,6 +370,19 @@ class FamilyTest < ActiveSupport::TestCase
     assert_equal 1, account_queries.size, "accounts_status_version should execute only one query"
   end
 
+  test "new families default to Italian and EUR without replacing explicit preferences" do
+    family = Family.new
+    assert_equal "it", family.locale
+    assert_equal "IT", family.country
+    assert_equal "EUR", family.currency
+    assert_equal "EUR", family.default_currency_for_country
+    assert_equal "%d/%m/%Y", family.date_format
+
+    other = Family.new(locale: "fr", country: "CA", currency: "CAD")
+    assert_equal "fr", other.locale
+    assert_equal "CAD", other.currency
+  end
+
   test "default currency comes from country ISO data" do
     assert_equal "CAD", Family.default_currency_for_country("CA")
     assert_equal "EUR", Family.default_currency_for_country("DE")

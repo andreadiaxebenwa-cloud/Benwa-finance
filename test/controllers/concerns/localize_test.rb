@@ -1,33 +1,59 @@
 require "test_helper"
 
 class LocalizeTest < ActionDispatch::IntegrationTest
-  test "uses Accept-Language top locale on login when supported" do
+  test "login defaults to Italian regardless of browser language" do
     get new_session_url, headers: { "Accept-Language" => "fr-CA,fr;q=0.9" }
     assert_response :success
-    assert_select "button", text: /Se connecter/i
+    assert_select "button", text: /Accedi/i
   end
 
-  test "falls back to English when Accept-Language is unsupported" do
-    get new_session_url, headers: { "Accept-Language" => "ru-RU,ru;q=0.9" }
-    assert_response :success
-    assert_select "button", text: /Войти/i
-  end
-
-  test "uses Accept-Language for onboarding when user locale is not set" do
-    sign_in users(:family_admin)
+  test "browser language does not overwrite the family preference" do
+    user = users(:family_admin)
+    user.family.update!(locale: "fr")
+    user.update!(locale: nil)
+    sign_in user
 
     get preferences_onboarding_url, headers: { "Accept-Language" => "es-ES,es;q=0.9" }
     assert_response :success
-    assert_select "h1", text: /Configura tus preferencias/i
-    assert_equal "es", users(:family_admin).reload.locale
+    assert_select "h1", text: /Configurez vos préférences/i
+    assert_nil user.reload.locale
   end
 
-  test "falls back to family locale when Accept-Language is unsupported" do
-    sign_in users(:family_admin)
+  test "uses Accept-Language top locale on login when supported" do
+    ClimateControl.modify(DETECT_BROWSER_LOCALE: "true") do
+      get new_session_url, headers: { "Accept-Language" => "fr-CA,fr;q=0.9" }
+      assert_response :success
+      assert_select "button", text: /Se connecter/i
+    end
+  end
 
-    get preferences_onboarding_url, headers: { "Accept-Language" => "ru-RU,ru;q=0.9" }
-    assert_response :success
-    assert_select "h1", text: /Настройте ваши предпочтения/i
+  test "uses Russian on login when browser detection is enabled" do
+    ClimateControl.modify(DETECT_BROWSER_LOCALE: "true") do
+      get new_session_url, headers: { "Accept-Language" => "ru-RU,ru;q=0.9" }
+      assert_response :success
+      assert_select "button", text: /Войти/i
+    end
+  end
+
+  test "uses Accept-Language for onboarding when user locale is not set" do
+    ClimateControl.modify(DETECT_BROWSER_LOCALE: "true") do
+      sign_in users(:family_admin)
+
+      get preferences_onboarding_url, headers: { "Accept-Language" => "es-ES,es;q=0.9" }
+      assert_response :success
+      assert_select "h1", text: /Configura tus preferencias/i
+      assert_equal "es", users(:family_admin).reload.locale
+    end
+  end
+
+  test "uses Russian on onboarding when browser detection is enabled" do
+    ClimateControl.modify(DETECT_BROWSER_LOCALE: "true") do
+      sign_in users(:family_admin)
+
+      get preferences_onboarding_url, headers: { "Accept-Language" => "ru-RU,ru;q=0.9" }
+      assert_response :success
+      assert_select "h1", text: /Настройте ваши предпочтения/i
+    end
   end
 
   test "respects user locale override even when Accept-Language differs" do
